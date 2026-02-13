@@ -9,7 +9,6 @@ print(json_content['languages'])
 print(json_content['languages'][0])
 
 
-
 with open('school.json') as school_json:
     json_content = json.load(school_json)
     print(json_content['school_name'])
