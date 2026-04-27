@@ -8,6 +8,7 @@ response = requests.get("http://216.10.245.166/Library/GetBook.php",
 print(response.status_code)
 print(response.headers)
 print(response.headers['Content-Type'])
+print(response.elapsed.total_seconds()) # to determine how much time took to get response from server.
 json_response = response.json()
 print(type(json_response))
 for response in json_response:

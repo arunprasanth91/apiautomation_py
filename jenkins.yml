@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                // Pulls code from your Git repository
+                checkout scm
+            }
+        }
+        stage('Setup Environment') {
+            steps {
+                sh '''
+                python3 -m venv venv
+                . venv/bin/activate
+                pip install -r requirements.txt
+                '''
+            }
+        }
+        stage('Run API Tests') {
+            steps {
+                sh '''
+                . venv/bin/activate
+                # Run pytest and generate a JUnit XML report for Jenkins to read
+                pytest --junitxml=results.xml
+                '''
+            }
+        }
+    }
+    post {
+        always {
+            // Publishes the test results so they appear in the Jenkins UI
+            junit 'results.xml'
+        }
+    }
+}
