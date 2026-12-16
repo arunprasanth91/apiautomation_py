@@ -1,9 +1,10 @@
 import configparser
 import mysql.connector
+import os
 
 def return_config_parser():
     config = configparser.ConfigParser()
-    config.read('C:\\Users\\ARUNP\\Desktop\\learning\\apiautomation_py\\utilities\\properties.ini')
+    config.read(os.getcwd() +'\\apiautomation_py\\utilities\\properties.ini')
     return config
 
 
